@@ -1,2 +1,2 @@
-# nora
-NORA AI is powerfull mindset ai its make images,codes and talking with you
+# nexa
+NEXA AI is a powerful AI assistant that can understand, create, code and talk with you.

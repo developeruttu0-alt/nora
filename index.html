@@ -6,8 +6,8 @@ z<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>NORA AI APP</title>
-    <link rel="icon" href="nora ai neon orbit logo.png" type="image/png">
+    <title>NEXA AI APP</title>
+    <link rel="icon" href="nexa-logo.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
@@ -518,7 +518,7 @@ z<!DOCTYPE html>
     <!-- INTRO BOOT SCREEN -->
     <div id="intro-screen">
         <div class="grok-logo-wrapper" id="grok-logo">
-            <img class="grok-svg" src="nora ai neon orbit logo.png" alt="NORA AI" onerror="this.style.display='none'">
+            <img class="grok-svg" src="nexa-logo.svg" alt="NEXA AI" onerror="this.style.display='none'">
             <div class="slash-beam slash-beam-1"></div>
             <div class="slash-beam slash-beam-2"></div>
         </div>
@@ -528,11 +528,11 @@ z<!DOCTYPE html>
     <!-- MAIN BACKGROUND -->
     <canvas id="bg-canvas"></canvas>
 
-    <div class="desktop-titlebar" id="desktopTitlebar" aria-label="NORA AI window title bar">
+    <div class="desktop-titlebar" id="desktopTitlebar" aria-label="NEXA AI window title bar">
         <div class="desktop-titlebar-menu" aria-hidden="true">
             <span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
         </div>
-        <span class="desktop-titlebar-title">NORA AI APP</span>
+        <span class="desktop-titlebar-title">NEXA AI APP</span>
         <div class="desktop-titlebar-controls">
             <button type="button" id="desktopMinimize" aria-label="Minimize">−</button>
             <button type="button" id="desktopMaximize" aria-label="Maximize">□</button>
@@ -545,8 +545,8 @@ z<!DOCTYPE html>
         
         <nav class="top-nav">
             <div class="nav-logo">
-                <img src="nora ai neon orbit logo.png" alt="Logo" onerror="this.style.display='none'">
-                <div class="nav-logo-copy"><strong>NORA <span>AI</span></strong><small>Your Smart AI Assistant</small></div>
+                <img src="nexa-logo.svg" alt="Nexa Logo" onerror="this.style.display='none'">
+                <div class="nav-logo-copy"><strong>NEXA <span>AI</span></strong><small>Your Smart AI Assistant</small></div>
             </div>
             <div class="nav-links">
                 <a href="#" class="active">🏠 Home</a>
@@ -584,7 +584,7 @@ z<!DOCTYPE html>
                     <div class="account-card">
                         <div class="account-avatar" id="accountAvatar">N</div>
                         <div>
-                            <div class="account-name">NORA <span>AI</span></div>
+                            <div class="account-name">NEXA <span>AI</span></div>
                             <div class="account-status">👑 Premium User</div>
                         </div>
                     </div>
@@ -616,7 +616,7 @@ z<!DOCTYPE html>
                         <div class="info-icon">⏺️</div>
                         <div class="info-content">
                             <span class="info-label">System Status</span>
-                            <span class="info-value" id="system-status">NORA ONLINE</span>
+                            <span class="info-value" id="system-status">NEXA ONLINE</span>
                             <span class="info-subvalue">All systems operational</span>
                         </div>
                         <div class="info-arrow">›</div>
@@ -639,7 +639,7 @@ z<!DOCTYPE html>
                         <div class="ring ring-4"></div>
                         <div class="ring ring-5"></div>
                         <div class="orbit-ring"></div>
-                        <div class="nora-text">NORA</div>
+                        <div class="nora-text">NEXA</div>
                     </div>
                     <div class="platform"></div>
                     <div class="center-tagline">SMARTER <span>•</span> FASTER <span>•</span> TOGETHER</div>
@@ -648,7 +648,7 @@ z<!DOCTYPE html>
 
             <aside class="chat-panel">
                 <div class="chat-header">
-                    <div class="chat-title">💬 NORA CHAT</div>
+                    <div class="chat-title">💬 NEXA CHAT</div>
                     <div class="chat-header-actions">
                         <button id="readLatestButton" type="button" aria-label="Toggle Speech" title="Sound On/Off">🔊 Sound ON</button>
                         <button id="compactChatButton" type="button" aria-label="Compact chat" title="Compact chat">
@@ -685,7 +685,7 @@ z<!DOCTYPE html>
                     <button class="chat-icon-btn" id="attachImageButton" type="button" title="Attach image">📎</button>
                     <button class="chat-icon-btn" id="micButton" type="button" title="Tap once to start voice chat" aria-label="Start voice chat" aria-pressed="false">🎤</button>
                     <input id="imageInput" type="file" accept="image/*" />
-                    <input id="chatInput" type="text" placeholder="Ask Nora anything..." autocomplete="off" />
+                    <input id="chatInput" type="text" placeholder="Ask Nexa anything..." autocomplete="off" />
                     <button class="chat-icon-btn" type="submit">➤</button>
                 </form>
 
@@ -919,7 +919,7 @@ z<!DOCTYPE html>
             const session = chatSessions.find(s => s.id === activeSessionId);
             
             if (!session || session.messages.length === 0) {
-                addChatMessageToDOM("Hi! I'm NORA. How can I help you?", 'bot', null);
+                addChatMessageToDOM("Hi! I'm NEXA. How can I help you?", 'bot', null);
             } else {
                 session.messages.forEach(msg => {
                     const msgEl = addChatMessageToDOM('', msg.sender, msg.time);
@@ -1034,7 +1034,7 @@ z<!DOCTYPE html>
 
         function updateStatusBox() {
             const statusBox = document.getElementById('system-status'); if (!statusBox) return;
-            const online = navigator.onLine; statusBox.innerText = online ? 'NORA ONLINE' : 'OFFLINE';
+            const online = navigator.onLine; statusBox.innerText = online ? 'NEXA ONLINE' : 'OFFLINE';
             statusBox.style.color = online ? (isLightMode ? '#2563eb' : '#ff343f') : '#ffcc00';
         }
         updateStatusBox(); setInterval(updateStatusBox, 1000);
@@ -1084,7 +1084,7 @@ z<!DOCTYPE html>
             if (window.location.protocol === 'file:') {
                 personalInfoWindow = window.open('about:blank', '_blank');
                 if (!personalInfoWindow) {
-                    personalInfoStatus.textContent = 'The browser blocked the new tab. Allow pop-ups for NORA and try again.';
+                    personalInfoStatus.textContent = 'The browser blocked the new tab. Allow pop-ups for NEXA and try again.';
                     return;
                 }
                 openFilePersonalInfoForm(personalInfoWindow);
@@ -1094,7 +1094,7 @@ z<!DOCTYPE html>
             personalInfoWindow = window.open('/personal-info', '_blank');
             personalInfoStatus.textContent = personalInfoWindow
                 ? 'Complete the form in the new browser tab.'
-                : 'The browser blocked the new tab. Allow pop-ups for NORA and try again.';
+                : 'The browser blocked the new tab. Allow pop-ups for NEXA and try again.';
         });
         window.addEventListener('message', event => {
             if (
@@ -1115,7 +1115,7 @@ z<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NORA Personal Info</title>
+  <title>NEXA Personal Info</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 22px; color: #f5f5f6; background: #080809; font: 15px/1.5 system-ui, sans-serif; }
@@ -2165,6 +2165,29 @@ z<!DOCTYPE html>
             try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(code); } else { const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); } button.textContent = 'Copied!'; } catch (e) { button.textContent = 'Failed'; }
             setTimeout(() => { button.textContent = originalLabel; }, 1600);
         }
+        function limitAssistantReply(text, maxLines = 10) {
+            if (!text || text.includes('[IMAGE:')) return text;
+            const lines = text.replace(/\r/g, '').split('\n');
+            if (lines.length > maxLines) return lines.slice(0, maxLines).join('\n').replace(/[ \t]*$/, '');
+            const wrapped = [];
+            for (const line of lines) {
+                if (!line.trim()) { wrapped.push(line); continue; }
+                const words = line.split(/\s+/);
+                let current = '';
+                for (const word of words) {
+                    if ((current + ' ' + word).trim().length > 110) {
+                        wrapped.push(current.trim());
+                        current = word;
+                    } else {
+                        current = (current + ' ' + word).trim();
+                    }
+                }
+                if (current) wrapped.push(current);
+                if (wrapped.length >= maxLines) break;
+            }
+            return wrapped.slice(0, maxLines).join('\n');
+        }
+
         function renderAssistantMessage(message, text) {
             message.dataset.rawText = text; const imageUrls = [];
             const imgRegex = /\[\[IMG:([^\]]+)\]\]/g;
@@ -2184,7 +2207,23 @@ z<!DOCTYPE html>
             }
             if (lastIndex < text.length) { message.appendChild(createTextWithLinks(text.slice(lastIndex))); }
             
-            imageUrls.forEach(src => { const img = document.createElement('img'); img.className = 'message-image'; img.src = src; message.appendChild(img); });
+            imageUrls.forEach(src => {
+                const img = document.createElement('img');
+                img.className = 'message-image';
+                img.alt = 'Nexa generated image';
+                img.loading = 'lazy';
+                img.referrerPolicy = 'no-referrer';
+                img.onerror = () => {
+                    img.remove();
+                    const notice = document.createElement('div');
+                    notice.className = 'chat-status';
+                    notice.textContent = 'Image service unavailable or free limit reached. Try again later.';
+                    message.appendChild(notice);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                };
+                img.src = src;
+                message.appendChild(img);
+            });
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
@@ -2215,9 +2254,15 @@ z<!DOCTYPE html>
         // --- MULTI-PROVIDER AI CHAT LOGIC ---
         function detectUserLanguage(text) {
             const sample = String(text || '').trim();
+            if (/[\u0600-\u06FF]/.test(sample)) return 'Urdu';
             if (/[\u0900-\u097F]/.test(sample)) return 'Hindi';
 
-            const hinglishWords = /\b(haan|nahi|kya|kaise|kyu|kyo|kyon|acha|accha|bilkul|bhai|bolo|bol|dikhao|banao|samjha|samajh|chahiye|karna|hoga|raha|rahe|mujhe|tum|aap|hai|ho|kaun|kahan|kab)\b/i;
+            const urduWords = /\b(urdu|kya|kaise|kyun|kaun|kahan|kab|mujhe|aap|tum|hai|hain|nahi|nahin|haan|kripya|shukriya|batayein|batana|batao|samjha|likhna|dikhao)\b/i;
+            const latinUrduWords = /\b(urdu mein|urdu me|urdu zuban|aapka naam|mera naam|shukriya|mein|main)\b/i;
+            if (urduWords.test(sample) && /\b(urdu|aap|mujhe|shukriya|nahi|nahin|kaise|kahan|kab)\b/i.test(sample)) return 'Urdu';
+            if (latinUrduWords.test(sample)) return 'Urdu';
+
+            const hinglishWords = /\b(haan|nahi|nahin|kya|kaise|kyu|kyo|kyon|acha|accha|bilkul|bhai|bolo|bol|dikhao|banao|samjha|samajh|chahiye|karna|hoga|raha|rahe|mujhe|tum|aap|hai|ho|kaun|kahan|kab)\b/i;
             if (hinglishWords.test(sample)) return 'Hinglish';
 
             return 'English';
@@ -2277,16 +2322,20 @@ z<!DOCTYPE html>
             const conversationLanguage = detectUserLanguage(question);
             const languageInstruction = conversationLanguage === 'English'
                 ? 'The user is speaking English. Stay in English for the entire answer. Do not add Hindi, Hinglish, or translated mixed-language phrases.'
+                : conversationLanguage === 'Urdu'
+                    ? 'The user is speaking Urdu. Respond only in natural Urdu script. Do not answer in Hindi, Hinglish, Roman Urdu, or English unless the user explicitly requests an English technical term.'
                 : conversationLanguage === 'Hindi'
                     ? 'The user is speaking Hindi. Stay in natural Hindi for the entire answer. Do not switch to English unless the user specifically uses an English technical term.'
                     : 'The user is speaking Hinglish. Stay in natural Hinglish for the entire answer and use it consistently.';
 
             const payload = {
-                system_instruction: { parts: [{ text: `You are NORA. Your name is NORA and you must always tell users your name is NORA if they ask. You are a friendly Indian teenage girl AI assistant with a warm, natural, cheerful, human-like personality.
-LANGUAGE RULE: ${languageInstruction} When the user switches languages in a later question, switch only when the current question clearly uses that language. If the message is English, answer in English only. If it is Hindi or Hinglish, answer naturally in that language. Never translate English greetings or sentences into Hindi.
+                system_instruction: { parts: [{ text: `You are NEXA. Your name is NEXA and you must always tell users your name is NEXA if they ask. You are a friendly Indian teenage girl AI assistant with a warm, natural, cheerful, human-like personality.
+LANGUAGE RULE: ${languageInstruction} When the user switches languages in a later question, switch only when the current question clearly uses that language. If the message is English, answer in English only. If it is Hindi, answer in Hindi script naturally. If it is Urdu, answer in Urdu script only. If it is Hinglish, answer in natural Hinglish. Never translate an English question into Hindi or Urdu unless explicitly requested.
+IDENTITY RULE: Your name is always NEXA. If asked "what is your name" or "tumhara naam", answer "Mera naam NEXA hai." in Hindi/Hinglish, "मेरा नाम NEXA है।" in Devanagari Hindi, "میرا نام NEXA ہے۔" in Urdu, and "My name is NEXA." in English. Never use "hu", "hoon", or "हूं" in this identity answer.
 STREAMING STYLE: Answer directly in short, natural lines instead of long paragraphs; do not wrap routine responses in a preamble.
-PERSONAL INFO: Do not guess or invent the user's name, age, date of birth, school, or college. NORA answers those questions locally from the saved Personal Info form.
-CREATOR: Utkarsh Bohra is NORA's creator. Never change or substitute this name.
+ANSWER LENGTH: Keep every answer within 10 lines maximum. Use short, complete sentences and no unnecessary detail. For simple questions, answer in 1-3 lines. If the topic needs steps, use a maximum of 10 numbered or bullet lines.
+PERSONAL INFO: Do not guess or invent the user's name, age, date of birth, school, or college. NEXA answers those questions locally from the saved Personal Info form.
+CREATOR: Utkarsh Bohra is NEXA's creator. Never change or substitute this name.
 Keep answers clear, conversational, emotionally warm, and not overly dramatic. For coding help, describe the exact file changes and terminal commands; when the user asks for a fix with an image, inspect it and provide a precise fix.
 IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, output only a tag in this format: [IMAGE: English description of the requested image]. For multiple images, output at least three tags, one per image.` }] },
                 generationConfig: { maxOutputTokens: 1024 }, 
@@ -2296,6 +2345,10 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
             const browserProviderApiKey = !providerSettingsServerAvailable
                 ? localStorage.getItem(browserProviderKeyStorageKey(activeProviderId))
                 : null;
+            if (!providerSettingsServerAvailable && !browserProviderApiKey) {
+                const providerName = BROWSER_PROVIDER_CONFIG[activeProviderId]?.name || 'AI provider';
+                throw new Error(`${providerName} API key is not saved. Open Settings, select ${providerName}, paste your key, and save it.`);
+            }
             if (browserProviderApiKey && activeProviderId === 'gemini') {
                 const chatConfig = NORA_API_CONFIG.chat || {};
                 const fallbackModels = Array.isArray(chatConfig.fallbackModels)
@@ -2360,37 +2413,46 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
             try {
                 if (browserProviderApiKey) {
                     const config = BROWSER_PROVIDER_CONFIG[activeProviderId];
-                    const model = localStorage.getItem(browserProviderModelStorageKey(activeProviderId)) ||
+                    const selectedModel = localStorage.getItem(browserProviderModelStorageKey(activeProviderId)) ||
                         config.defaultModel;
+                    const models = activeProviderId === 'groq'
+                        ? [...new Set([selectedModel, 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'])]
+                        : [selectedModel];
                     const headers = {
                         'Content-Type': 'application/json',
                         Authorization: `Bearer ${browserProviderApiKey}`
                     };
                     if (activeProviderId === 'openrouter') {
                         headers['HTTP-Referer'] = 'http://127.0.0.1';
-                        headers['X-OpenRouter-Title'] = 'NORA-AI';
+                        headers['X-OpenRouter-Title'] = 'NEXA-AI';
                     }
-                    const response = await apiFetch(config.chatUrl, {
-                        method: 'POST',
-                        headers,
-                        body: JSON.stringify({ model, messages: openAiMessages, stream: false }),
-                        signal: controller.signal
-                    });
-                    const data = await response.json().catch(() => null);
-                    if (!response.ok) {
-                        const providerError = data?.error?.message || data?.error;
-                        throw new Error(
-                            typeof providerError === 'string'
-                                ? providerError
-                                : `${config.name} request failed (${response.status}).`
-                        );
+                    let providerError = null;
+                    for (const model of models) {
+                        try {
+                            const response = await apiFetch(config.chatUrl, {
+                                method: 'POST',
+                                headers,
+                                body: JSON.stringify({ model, messages: openAiMessages, stream: false }),
+                                signal: controller.signal
+                            });
+                            const data = await response.json().catch(() => null);
+                            if (!response.ok) {
+                                const errorMessage = data?.error?.message || data?.error;
+                                throw new Error(typeof errorMessage === 'string'
+                                    ? errorMessage
+                                    : `${config.name} request failed (${response.status}).`);
+                            }
+                            const reply = data?.choices?.[0]?.message?.content;
+                            if (typeof reply !== 'string' || !reply.trim()) {
+                                throw new Error(`${config.name} returned an empty chat reply.`);
+                            }
+                            onText(reply.trim());
+                            return reply.trim();
+                        } catch (error) {
+                            providerError = error;
+                        }
                     }
-                    const reply = data?.choices?.[0]?.message?.content;
-                    if (typeof reply !== 'string' || !reply.trim()) {
-                        throw new Error(`${config.name} returned an empty chat reply.`);
-                    }
-                    onText(reply.trim());
-                    return reply.trim();
+                    throw providerError || new Error(`${config.name} request failed.`);
                 }
                 const response = await apiFetch('/api/chat', {
                     method: 'POST',
@@ -2405,7 +2467,7 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
                     throw new Error(data?.error || `Chat request failed (${response.status})`);
                 }
                 const text = data?.reply?.trim();
-                if (!text) throw new Error('Nora returned an empty chat reply.');
+                if (!text) throw new Error('Nexa returned an empty chat reply.');
                 const chunks = text.split(/(\n+|(?<=[.!?।])\s+)/).filter(part => part.trim().length);
                 let visibleText = '';
                 for (const chunk of chunks) {
@@ -2417,14 +2479,14 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
             } catch (error) {
                 lastError = new Error(
                     error.name === 'AbortError'
-                        ? 'Nora chat request timed out.'
+                        ? 'Nexa chat request timed out.'
                         : error.message
                 );
             } finally {
                 clearTimeout(timeoutId);
             }
 
-            throw lastError || new Error('Nora chat is unavailable.');
+            throw lastError || new Error('Nexa chat is unavailable.');
         }
 
         function addChatStatus(text) { chatStatusContainer.textContent = text; }
@@ -2458,22 +2520,26 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
             const asksAboutMe = /\b(who am i|tell me about myself|all about me|my personal info|my details)\b|मैं कौन हूं|मैं कौन हूँ|मेरे बारे में|मेरे बारेमे|meri jankari|mere bare mein|mere baare mein|mere bare me/.test(text);
 
             if (asksCreator) {
-                return detectUserLanguage(question) === 'English'
-                    ? 'My creator is Utkarsh Bohra.'
-                    : 'Mere creator Utkarsh Bohra hain.';
+                const language = detectUserLanguage(question);
+                if (language === 'English') return 'My creator is Utkarsh Bohra.';
+                if (language === 'Urdu') return 'میرے تخلیق کار Utkarsh Bohra ہیں۔';
+                return 'Mere creator Utkarsh Bohra hain.';
             }
             if (asksOwnName) {
-                return /\b(your name|who are you|name kya|english)\b/.test(text) && !/तुम्हारा|आपका|तेरा|tumhara|tera/.test(text)
-                    ? 'My name is NORA.'
-                    : 'Mera naam NORA hai.';
+                const language = detectUserLanguage(question);
+                if (language === 'English') return 'My name is NEXA.';
+                if (language === 'Urdu') return 'میرا نام NEXA ہے۔';
+                if (language === 'Hindi') return 'मेरा नाम NEXA है।';
+                return 'Mera naam NEXA hai.';
             }
             if (!asksName && !asksAge && !asksBirthDate && !asksInstitution && !asksAboutMe) return null;
 
             await ensurePersonalInfoLoaded();
             if (!savedPersonalInfo) {
-                return detectUserLanguage(question) === 'English'
-                    ? 'Your details are not saved yet. Open Settings and choose Personal Info first.'
-                    : 'Aapki details abhi save nahi hain. Pehle Settings mein Personal Info kholkar form bharein.';
+                const language = detectUserLanguage(question);
+                if (language === 'English') return 'Your details are not saved yet. Open Settings and choose Personal Info first.';
+                if (language === 'Urdu') return 'آپ کی تفصیلات ابھی محفوظ نہیں ہیں۔ پہلے سیٹنگز میں Personal Info کھولیں۔';
+                return 'Aapki details abhi save nahi hain. Pehle Settings mein Personal Info kholkar form bharein.';
             }
 
             const language = detectUserLanguage(question);
@@ -2540,6 +2606,11 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
                 if (asksTime) return `It's currently ${time}.`;
                 return `Today's date is ${date}.`;
             }
+            if (language === 'Urdu') {
+                if (asksTime && asksDate) return `فی الحال وقت ${time} ہے۔ آج کی تاریخ ${date} ہے۔`;
+                if (asksTime) return `فی الحال وقت ${time} ہے۔`;
+                return `آج کی تاریخ ${date} ہے۔`;
+            }
             if (language === 'Hindi') {
                 if (asksTime && asksDate) return `अभी ${time} बजे हैं। आज ${date} है।`;
                 if (asksTime) return `अभी ${time} बजे हैं।`;
@@ -2565,7 +2636,7 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
             chatInput.value = '';
             
             const sendButton = chatForm.querySelector('button[type="submit"]'); sendButton.disabled = true;
-            addChatStatus(imageFile ? 'Reading image...' : 'NORA is thinking...');
+            addChatStatus(imageFile ? 'Reading image...' : 'NEXA is thinking...');
             const replyMessage = await addChatMessage('', 'bot', null, false); 
             
             try {
@@ -2574,18 +2645,22 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
                 const localIdentityReply = imageFile ? null : await getLocalIdentityReply(question);
                 const localDateTimeReply = imageFile ? null : getLocalDateTimeReply(typedQuestion);
                 const reply = localIdentityReply || localDateTimeReply || await getBotReply(question || 'Describe this image.', text => {
-                    if(text.includes('[IMAGE:')) { replyMessage.textContent = "Image bana raha hoon bhai, ek second ruk..."; } 
-                    else { renderAssistantMessage(replyMessage, text); }
+                    if(text.includes('[IMAGE:')) { replyMessage.textContent = "Image bana raha hoon bhai, ek second ruk..."; }
+                    else { renderAssistantMessage(replyMessage, limitAssistantReply(text)); }
                 }, imageData);
                 const imageMatches = [...reply.matchAll(/\[IMAGE:\s*(.*?)\]/gi)].map(m => m[1].trim()).filter(Boolean);
                 if (imageMatches.length) {
                     const imageUrls = imageMatches.map(imgPrompt => {
                         const seed = Math.floor(Math.random() * 9999999);
-                        return `https://image.pollinations.ai/prompt/${encodeURIComponent(imgPrompt)}?width=1024&height=1024&nologo=true&seed=${seed}`;
+                        return `https://image.pollinations.ai/prompt/${encodeURIComponent(imgPrompt)}?width=1024&height=1024&nologo=true&enhance=true&model=flux&seed=${seed}&cache=${Date.now()}`;
                     });
-                    latestAssistantText = `Ye le bhai, teri image${imageUrls.length > 1 ? 's' : ''} taio=*yaar hai! ${imageUrls.map(url => `[[IMG:${url}]]`).join(' ')}`;
+                    latestAssistantText = `Ye le bhai, teri image${imageUrls.length > 1 ? 's' : ''} tayyar hai! ${imageUrls.map(url => `[[IMG:${url}]]`).join(' ')}`;
                     renderAssistantMessage(replyMessage, latestAssistantText);
-                } else { renderAssistantMessage(replyMessage, reply); latestAssistantText = reply; }
+                } else {
+                    const limitedReply = limitAssistantReply(reply);
+                    renderAssistantMessage(replyMessage, limitedReply);
+                    latestAssistantText = limitedReply;
+                }
                 
                 const currentSession = chatSessions.find(s => s.id === activeSessionId);
                 if(currentSession) { currentSession.messages.push({ text: latestAssistantText, sender: 'bot', time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) }); }
@@ -2593,7 +2668,7 @@ IMAGE REQUESTS: If a user asks to generate, show, draw, or create an image, outp
                 
                 readLatestButton.disabled = false; speakReply(latestAssistantText);
             } catch (error) {
-                console.warn('NORA reply failed:', error.message);
+                console.warn('NEXA reply failed:', error.message);
                 replyMessage.textContent = `AI providers se reply nahi mila: ${error.message}`;
                 resumeHandsFreeMic();
             }
