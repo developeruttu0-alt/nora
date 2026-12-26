@@ -14,6 +14,32 @@ z<!DOCTYPE html>
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        .auth-overlay {
+            position: fixed; inset: 0; z-index: 12000; display: grid; place-items: center;
+            padding: 24px; background: radial-gradient(circle at 50% 20%, rgba(255,45,55,.12), transparent 28rem), #08090b;
+        }
+        .auth-card {
+            width: min(420px, 100%); padding: 28px; border: 1px solid rgba(255,255,255,.12);
+            border-radius: 18px; background: rgba(18,19,22,.96); box-shadow: 0 30px 100px rgba(0,0,0,.55);
+        }
+        .auth-brand { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:22px; }
+        .auth-brand img { width:48px;height:48px;object-fit:contain; }
+        .auth-brand strong { font-family:'Orbitron',sans-serif; letter-spacing:2px;font-size:1.25rem; }
+        .auth-card h2 { margin:0 0 6px;text-align:center;font-size:1.35rem; }
+        .auth-card > p { margin:0 0 18px;text-align:center;color:rgba(255,255,255,.55);font-size:.82rem; }
+        .auth-google { width:100%; min-height:48px; margin-bottom:14px; border:1px solid rgba(255,255,255,.14); border-radius:10px; background:#fff; color:#111; font-weight:800; cursor:pointer; }
+        .auth-divider { display:flex; align-items:center; gap:10px; margin:12px 0; color:#777; font-size:.72rem; }
+        .auth-divider::before,.auth-divider::after { content:''; flex:1;height:1px;background:rgba(255,255,255,.09); }
+        .auth-card input { width:100%; min-height:44px; margin:6px 0; padding:10px 12px; border:1px solid rgba(255,255,255,.12); border-radius:9px; background:rgba(255,255,255,.06); color:#fff; outline:none; }
+        .auth-actions { display:flex; gap:8px;margin-top:10px; }
+        .auth-actions button { flex:1; min-height:44px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.06);color:#fff;font-weight:700;cursor:pointer; }
+        .auth-actions .primary { background:#fff;color:#090a0c; }
+        .auth-status { min-height:18px;margin-top:12px;color:#ff9aa0;font-size:.76rem;text-align:center; }
+        .personal-fields { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:10px; }
+        .personal-fields label { display:flex;flex-direction:column;gap:5px;color:rgba(255,255,255,.65);font-size:.72rem; }
+        .personal-fields input,.personal-fields select { min-height:38px;padding:7px 9px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:rgba(255,255,255,.06);color:#fff; }
+        .personal-fields label.full { grid-column:1/-1; }
+        #logoutAccountButton { width:100%;min-height:38px;margin-top:8px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;cursor:pointer; }
         
         body {
             background: #050505; color: #ffffff; font-family: 'Inter', sans-serif;
@@ -514,6 +540,25 @@ z<!DOCTYPE html>
 </head>
 
 <body>
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img src="nexa-logo.svg" alt="NEXA">
+                <strong>NEXA AI</strong>
+            </div>
+            <h2>Sign in to Nexa</h2>
+            <p>Your chats and personal info stay with your account.</p>
+            <button type="button" class="auth-google" id="googleSignInButton">Continue with Google</button>
+            <div class="auth-divider">OR EMAIL</div>
+            <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+            <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+            <div class="auth-actions">
+                <button type="button" id="emailSignUpButton">Create account</button>
+                <button type="button" class="primary" id="emailSignInButton">Sign in</button>
+            </div>
+            <div class="auth-status" id="authStatus"></div>
+        </div>
+    </div>
     
     <!-- INTRO BOOT SCREEN -->
     <div id="intro-screen">
@@ -707,6 +752,15 @@ z<!DOCTYPE html>
                             <button type="button" id="personalInfoButton" class="setting-btn">👤 Personal Info</button>
                         </div>
                         <p class="api-key-status" id="personalInfoStatus" aria-live="polite"></p>
+                        <div class="personal-fields">
+                            <label class="full">Name<input id="settingsPersonalName" type="text" maxlength="80" autocomplete="name"></label>
+                            <label>Date of birth<input id="settingsPersonalDob" type="date"></label>
+                            <label>Age<input id="settingsPersonalAge" type="number" min="0" max="120"></label>
+                            <label>School / College<select id="settingsPersonalInstitutionType"><option value="">Choose one</option><option value="school">School</option><option value="college">College</option></select></label>
+                            <label>Institution name<input id="settingsPersonalInstitution" type="text" maxlength="120"></label>
+                            <button type="button" id="savePersonalInfoButton" class="setting-btn" style="grid-column:1/-1">Save Personal Info</button>
+                        </div>
+                        <button type="button" id="logoutAccountButton">Sign out of Nexa</button>
 
                         <label class="key-label" for="aiProviderSelect">AI provider</label>
                         <select id="aiProviderSelect">
@@ -739,12 +793,14 @@ z<!DOCTYPE html>
 
     <!-- JAVASCRIPT LOGIC -->
     <script src="api-config.js"></script>
+    <script type="module" src="firebase-auth.js"></script>
     <script>
         // --- CONSTANTS ---
         const MAX_IMAGE_SIZE = 10 * 1024 * 1024; 
         const SUPPORTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']);
         const PROFILE_STORAGE_KEY = 'nora-user-profile';
         const CHAT_STORAGE_KEY = 'nora-chat-sessions';
+        const CHAT_STORAGE_PREFIX = 'nexa-chat-sessions';
         const GEMINI_BROWSER_KEY_STORAGE_KEY = 'nora-gemini-api-key';
         const BROWSER_ACTIVE_PROVIDER_STORAGE_KEY = 'nora-active-provider';
         const USER_PROFILE_ICON_PATH = 'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z';
@@ -867,14 +923,30 @@ z<!DOCTYPE html>
         // --- LOCAL CHAT HISTORY ---
         let chatSessions = [];
         let activeSessionId = null;
+        let activeAccountUid = null;
+        let activeAccountEmail = '';
+        let authInitializationComplete = false;
+
+        function accountChatStorageKey() {
+            return activeAccountUid ? `${CHAT_STORAGE_PREFIX}:${activeAccountUid}` : CHAT_STORAGE_KEY;
+        }
 
         async function loadLocalHistory() {
             try {
-                const savedSessions = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+                const savedSessions = JSON.parse(localStorage.getItem(accountChatStorageKey()) || '[]');
                 chatSessions = Array.isArray(savedSessions)
                     ? savedSessions.filter(session => session && typeof session.id === 'string' && Array.isArray(session.messages))
                     : [];
-                await startNewChat(false);
+                if (activeAccountUid && window.NexaFirebase) {
+                    try {
+                        const cloudSessions = await window.NexaFirebase.loadChats(activeAccountUid);
+                        if (cloudSessions.length) chatSessions = cloudSessions.sort((a, b) => Number(b.updatedAt || b.id) - Number(a.updatedAt || a.id));
+                    } catch (error) {
+                        console.warn('Could not load cloud chats:', error.message);
+                    }
+                }
+                if (chatSessions.length) activeSessionId = chatSessions[0].id;
+                else await startNewChat(false);
                 loadCurrentSession();
             } catch (error) {
                 console.error('Could not load saved chats:', error);
@@ -886,7 +958,16 @@ z<!DOCTYPE html>
 
         async function saveCurrentSessionLocally() {
             if (!activeSessionId) return;
-            localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatSessions));
+            const session = chatSessions.find(item => item.id === activeSessionId);
+            if (session) session.updatedAt = Date.now();
+            localStorage.setItem(accountChatStorageKey(), JSON.stringify(chatSessions));
+            if (activeAccountUid && window.NexaFirebase && session) {
+                try {
+                    await window.NexaFirebase.saveChat(activeAccountUid, session);
+                } catch (error) {
+                    console.warn('Could not sync chat:', error.message);
+                }
+            }
             renderSidebarHistory();
         }
 
@@ -901,6 +982,9 @@ z<!DOCTYPE html>
 
         async function deleteChatSession(id) {
             chatSessions = chatSessions.filter(s => s.id !== id);
+            if (activeAccountUid && window.NexaFirebase) {
+                try { await window.NexaFirebase.deleteChat(activeAccountUid, id); } catch (error) { console.warn(error.message); }
+            }
 
             if (activeSessionId === id) {
                 activeSessionId = chatSessions.length > 0 ? chatSessions[0].id : null;
@@ -954,14 +1038,85 @@ z<!DOCTYPE html>
 
         document.getElementById('newChatBtn').addEventListener('click', (e) => { e.preventDefault(); startNewChat(true); });
 
-        void (async () => {
-            await loadLocalHistory();
-            startIntroSequence();
-        })();
+        const authOverlay = document.getElementById('authOverlay');
+        const authStatus = document.getElementById('authStatus');
 
-        currentUser = { name: 'Utkarsh', age: 14, dob: '' };
-        userProfileIcon.replaceChildren(createUserProfileIcon());
-        document.getElementById('accountAvatar').replaceChildren(createUserProfileIcon());
+        async function handleAuthState(user) {
+            if (!user) {
+                activeAccountUid = null;
+                activeAccountEmail = '';
+                authOverlay.style.display = 'grid';
+                dashboardWrapper.style.opacity = '0';
+                return;
+            }
+
+            activeAccountUid = user.uid;
+            activeAccountEmail = user.email || '';
+            authOverlay.style.display = 'none';
+            currentUser = {
+                name: user.displayName || activeAccountEmail.split('@')[0] || 'Nexa User',
+                email: activeAccountEmail,
+                photoURL: user.photoURL || ''
+            };
+            userProfileIcon.textContent = '';
+            userProfileIcon.title = activeAccountEmail || currentUser.name;
+            userProfileIcon.appendChild(createUserProfileIcon());
+            document.getElementById('accountAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.querySelector('.account-name').innerHTML = currentUser.name.replace(/[<>]/g, '') + ' <span>AI</span>';
+            document.querySelector('.account-status').textContent = activeAccountEmail || 'Nexa Account';
+            personalInfoLoaded = false;
+            savedPersonalInfo = null;
+
+            if (!authInitializationComplete) {
+                authInitializationComplete = true;
+                await loadLocalHistory();
+                startIntroSequence();
+            } else {
+                await loadLocalHistory();
+            }
+
+            if (window.NexaFirebase) {
+                try {
+                    const personal = await window.NexaFirebase.loadPersonalInfo(activeAccountUid);
+                    if (personal) {
+                        savedPersonalInfo = personal;
+                        personalInfoLoaded = true;
+                        setPersonalInfoFields(personal);
+                        localStorage.setItem(`${PERSONAL_INFO_STORAGE_KEY}:${activeAccountUid}`, JSON.stringify(personal));
+                    }
+                } catch (error) {
+                    console.warn('Could not load personal info:', error.message);
+                }
+            }
+        }
+
+        window.addEventListener('nexa-auth-state', event => void handleAuthState(event.detail.user));
+
+        document.getElementById('googleSignInButton').addEventListener('click', async () => {
+            authStatus.textContent = 'Opening Google sign-in…';
+            try { await window.NexaFirebase?.signInGoogle(); }
+            catch (error) { authStatus.textContent = error.message || 'Google sign-in failed.'; }
+        });
+        document.getElementById('emailSignInButton').addEventListener('click', async () => {
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            if (!email || !password) { authStatus.textContent = 'Enter email and password.'; return; }
+            authStatus.textContent = 'Signing in…';
+            try { await window.NexaFirebase?.signInEmail(email, password); }
+            catch (error) { authStatus.textContent = error.message || 'Sign-in failed.'; }
+        });
+        document.getElementById('emailSignUpButton').addEventListener('click', async () => {
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            if (!email || !password) { authStatus.textContent = 'Enter email and password.'; return; }
+            if (password.length < 6) { authStatus.textContent = 'Password must be at least 6 characters.'; return; }
+            authStatus.textContent = 'Creating account…';
+            try { await window.NexaFirebase?.signUpEmail(email, password); }
+            catch (error) { authStatus.textContent = error.message || 'Account creation failed.'; }
+        });
+        document.getElementById('logoutAccountButton').addEventListener('click', async () => {
+            try { await window.NexaFirebase?.signOut(); } catch (error) { alert(error.message); }
+        });
 
         // --- DOM HELPER FOR CHATS ---
         function addChatMessageToDOM(text, sender, time = null) {
@@ -1107,6 +1262,53 @@ z<!DOCTYPE html>
             personalInfoLoaded = true;
             personalInfoWindow = null;
             personalInfoStatus.textContent = 'Personal Info saved on this device.';
+        });
+        function setPersonalInfoFields(personalInfo) {
+            if (!personalInfo) return;
+            document.getElementById('settingsPersonalName').value = personalInfo.name || '';
+            document.getElementById('settingsPersonalDob').value = personalInfo.date_of_birth || '';
+            document.getElementById('settingsPersonalAge').value = personalInfo.age || '';
+            document.getElementById('settingsPersonalInstitutionType').value = personalInfo.institution_type || '';
+            document.getElementById('settingsPersonalInstitution').value = personalInfo.institution_name || '';
+        }
+        function calculatePersonalAge() {
+            const dob = document.getElementById('settingsPersonalDob').value;
+            if (!dob) return '';
+            const [year, month, day] = dob.split('-').map(Number);
+            const today = new Date();
+            let age = today.getFullYear() - year;
+            if (today.getMonth() + 1 < month || (today.getMonth() + 1 === month && today.getDate() < day)) age--;
+            return age;
+        }
+        document.getElementById('settingsPersonalDob').addEventListener('input', () => {
+            document.getElementById('settingsPersonalAge').value = calculatePersonalAge();
+        });
+        document.getElementById('savePersonalInfoButton').addEventListener('click', async () => {
+            const personalInfo = {
+                name: document.getElementById('settingsPersonalName').value.trim(),
+                date_of_birth: document.getElementById('settingsPersonalDob').value,
+                age: Number(calculatePersonalAge()),
+                institution_type: document.getElementById('settingsPersonalInstitutionType').value,
+                institution_name: document.getElementById('settingsPersonalInstitution').value.trim()
+            };
+            if (!personalInfo.name || !personalInfo.date_of_birth || !personalInfo.institution_name) {
+                personalInfoStatus.textContent = 'Complete name, date of birth and institution name.';
+                return;
+            }
+            savedPersonalInfo = personalInfo;
+            personalInfoLoaded = true;
+            localStorage.setItem(PERSONAL_INFO_STORAGE_KEY, JSON.stringify(personalInfo));
+            if (activeAccountUid) localStorage.setItem(`${PERSONAL_INFO_STORAGE_KEY}:${activeAccountUid}`, JSON.stringify(personalInfo));
+            if (activeAccountUid && window.NexaFirebase) {
+                try {
+                    await window.NexaFirebase.savePersonalInfo(activeAccountUid, personalInfo);
+                    personalInfoStatus.textContent = 'Personal Info saved to your account.';
+                } catch (error) {
+                    personalInfoStatus.textContent = `Saved on this device: ${error.message}`;
+                }
+            } else {
+                personalInfoStatus.textContent = 'Personal Info saved on this device.';
+            }
         });
         function openFilePersonalInfoForm(profileWindow) {
             profileWindow.document.open();
@@ -2270,25 +2472,18 @@ z<!DOCTYPE html>
 
         async function ensurePersonalInfoLoaded() {
             if (personalInfoLoaded) return;
-            if (window.location.protocol === 'file:') {
+            if (activeAccountUid && window.NexaFirebase) {
+                try {
+                    savedPersonalInfo = await window.NexaFirebase.loadPersonalInfo(activeAccountUid);
+                } catch (error) {
+                    const storedProfile = localStorage.getItem(`${PERSONAL_INFO_STORAGE_KEY}:${activeAccountUid}`);
+                    savedPersonalInfo = storedProfile ? JSON.parse(storedProfile) : null;
+                }
+            } else {
                 const storedProfile = localStorage.getItem(PERSONAL_INFO_STORAGE_KEY);
                 savedPersonalInfo = storedProfile ? JSON.parse(storedProfile) : null;
-                personalInfoLoaded = true;
-                return;
             }
-            try {
-                const response = await apiFetch('/api/personal-info');
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
-                savedPersonalInfo = data.personal_info || null;
-                personalInfoLoaded = true;
-            } catch (error) {
-                if (isProviderSettingsServiceUnavailable(error)) {
-                    personalInfoLoaded = true;
-                    return;
-                }
-                throw error;
-            }
+            personalInfoLoaded = true;
         }
 
         async function ensureActiveProviderLoaded() {
